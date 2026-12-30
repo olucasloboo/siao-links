@@ -6,10 +6,10 @@ import { HORARIO, LINKS, SERVICOS, SITE, WHATSAPP } from './dados.js';
 
 const saida = [0.16, 1, 0.3, 1];
 const sobe = (espera) => ({ initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: espera, ease: saida } });
-const fora = (url) => (url.startsWith('http') || url.endsWith('.pdf') ? { target: '_blank', rel: 'noopener' } : {});
+const fora = (url) => (url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 
 function Titulo() {
-  const linhas = [['É sempre bom'], ['ter você ', <em key="a">aqui.</em>]];
+  const linhas = ['Imprimindo sua marca,', <em key="a">tornando sua</em>, <em key="b">história palpável.</em>];
   return (
     <h1>
       {linhas.map((l, i) => (
@@ -19,10 +19,6 @@ function Titulo() {
           </motion.span>
         </span>
       ))}
-      <svg className="caneta" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true">
-        <motion.path d="M3 15 C 60 9, 150 6, 297 11" strokeWidth="4.4" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8, delay: 1.15, ease: [0.65, 0, 0.35, 1] }} />
-        <motion.path d="M48 23 C 120 18, 200 17, 262 20" strokeWidth="2.6" strokeOpacity=".6" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, delay: 1.85, ease: [0.65, 0, 0.35, 1] }} />
-      </svg>
     </h1>
   );
 }
@@ -95,7 +91,7 @@ export default function App() {
             <Selo />
           </div>
           <Titulo />
-          <motion.p className="chamada" {...sobe(0.55)}>Escolha uma das opções e fale com a gente. Será um prazer te atender.</motion.p>
+          <motion.p className="chamada" {...sobe(0.55)}>Peça seu orçamento, conheça nosso site ou venha nos visitar.</motion.p>
           <motion.dl className="horario" {...sobe(0.65)}>
             {HORARIO.map(([dia, hora]) => <div key={dia}><dt>{dia}</dt><dd>{hora}</dd></div>)}
           </motion.dl>
@@ -117,9 +113,6 @@ export default function App() {
       </div>
 
       <footer className="fecho">
-        <motion.p className="slogan" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 1, ease: saida }}>
-          Imprimindo sua marca, <em>tornando sua história palpável.</em>
-        </motion.p>
         <Logo className="logo-fim" aoVer />
         <p className="endereco">Rua Visconde do Rio Branco, 906, Queimadinha<br />Feira de Santana, Bahia</p>
       </footer>
