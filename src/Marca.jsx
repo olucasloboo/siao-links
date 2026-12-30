@@ -31,6 +31,15 @@ export function Logo({ className, espera = 0, aoVer = false }) {
   );
 }
 
+// Logo do topo: já pronta, é onde a logo da abertura pousa
+export const LogoFixa = ({ className }) => (
+  <svg className={className} viewBox="0 0 4618.36 1414.46" role="img" aria-label="Gráfica Sião, Gráfica e Editora">
+    <g fill="currentColor">{letras.map((d, i) => <path key={i} d={d} />)}</g>
+    {faixa.map(([x, w, cor]) => <rect key={cor} x={x} y="1124.55" width={w} height="56.59" fill={cor} />)}
+    <path d={assinatura} fill="#4B4B4D" />
+  </svg>
+);
+
 // Borda recortada do selo, calculada uma vez
 const borda = (() => {
   const n = 26, p = [];

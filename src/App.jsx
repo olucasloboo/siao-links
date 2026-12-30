@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useState } from 'react';
+import Abertura from './Abertura.jsx';
 import { MotionConfig, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
-import { Logo, Selo } from './Marca.jsx';
+import { Logo, LogoFixa, Selo } from './Marca.jsx';
 import Icone, { Seta } from './Icones.jsx';
 import { HORARIO, LINKS, SERVICOS, SITE, WHATSAPP } from './dados.js';
 
@@ -9,7 +10,7 @@ const sobe = (espera) => ({ initial: { opacity: 0, y: 28 }, animate: { opacity: 
 const fora = (url) => (url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 
 function Titulo() {
-  const linhas = [['É sempre bom'], ['ter você ', <em key="a">aqui.</em>]];
+  const linhas = [['O que vamos'], ['imprimir ', <em key="a">hoje?</em>]];
   return (
     <h1>
       {linhas.map((l, i) => (
@@ -81,13 +82,15 @@ function Botao({ link, i }) {
 }
 
 export default function App() {
-  useEffect(() => { document.documentElement.classList.add('pronto'); }, []);
+  const [abrindo, setAbrindo] = useState(true);
+  const [vez, setVez] = useState(0); // recomeça as animações quando a cortina sobe
   return (
     <MotionConfig reducedMotion="user">
-      <main className="folha">
+      {abrindo && <Abertura aoRevelar={() => setVez(1)} aoTerminar={() => setAbrindo(false)} />}
+      <main className="folha" key={vez}>
         <header className="abre">
           <div className="topo">
-            <Logo className="logo" espera={0.1} />
+            <LogoFixa className="logo" />
             <Selo />
           </div>
           <Titulo />

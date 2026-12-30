@@ -13,7 +13,7 @@
   --saida:cubic-bezier(.16,1,.3,1);--mola:cubic-bezier(.34,1.56,.64,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
 body{margin:0;background:var(--cimento);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--grao),var(--mancha) center/cover no-repeat}
 #raiz{overflow-x:clip}
@@ -167,4 +167,31 @@ h1 em{color:var(--vermelho)}
   .site-detalhe{font-size:13.5px;max-width:15ch}
 }
 @media (max-width:359px){.selo{width:84px}.site-nome{font-size:25px}.site-texto{padding-left:18px}}
+/* abertura, com os mesmos tempos do site */
+.abrindo{overflow:hidden}
+.abrindo .topo .logo{visibility:hidden}
+.abertura{position:fixed;inset:0;z-index:100}
+.cortina{position:absolute;inset:0;background:var(--grao),var(--mancha) center/cover no-repeat,var(--cimento);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1);clip-path:inset(0)}
+.revela{pointer-events:none}
+.revela .cortina{clip-path:inset(0 0 100% 0)}
+.voa{position:absolute;transform-origin:0 0;will-change:transform}
+.voa svg{width:100%;height:100%;overflow:visible}
+.risco{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-opacity .6s}
+.risco-letra{stroke:var(--grafite);stroke-width:24}
+.risco-assina{stroke:#4B4B4D;stroke-width:8}
+@media (max-width:540px){.risco-letra{stroke-width:36}.risco-assina{stroke-width:12}}
+.desenha .risco{animation:risca var(--u) cubic-bezier(.65,.05,.36,1) var(--d) forwards}
+@keyframes risca{to{stroke-dashoffset:0}}
+.pronto .risco{stroke-opacity:0}
+.cor{opacity:0;transition:opacity .8s cubic-bezier(.45,0,.2,1)}
+.cor-letra{fill:var(--grafite)}.cor-assina{fill:#4B4B4D}
+.desenha .cor{opacity:1}
+.desenha .cor-letra{transition-delay:1.3s}.desenha .cor-assina{transition-delay:1.85s}
+.barra{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+.desenha .barra{transition:transform .45s cubic-bezier(.65,.05,.36,1) calc(1s + var(--i)*.07s);transform:none}
+.brilho{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(./logo-siao.svg) center/100% 100% no-repeat;mask:url(./logo-siao.svg) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.8) 50%,transparent 62%);background-size:260% 100%;background-position:100% 0;opacity:0}
+.brilha .brilho{opacity:1;animation:varre 1s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes varre{to{background-position:0 0}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.desenha .risco{stroke-opacity:0}}

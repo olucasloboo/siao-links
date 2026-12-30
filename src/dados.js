@@ -11,8 +11,7 @@ export const LINKS = [
 ];
 
 export const HORARIO = [
-  ['Segunda a quinta', '8h às 12h e 14h às 18h'],
-  ['Sexta', '8h às 12h e 14h às 17h'],
+  ['Segunda a sexta', '8h às 12h e 14h às 18h'],
 ];
 
 export const SERVICOS = ['Cartões de visita', 'Folders', 'Sacolas', 'Calendários', 'Embalagens', 'Adesivos', 'Agendas', 'Banners', 'Livros', 'Crachás'];
