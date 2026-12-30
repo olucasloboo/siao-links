@@ -144,7 +144,7 @@ export default function App() {
 
       <footer className="fecho">
         <motion.p className="slogan" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 1, ease: saida }}>
-          Imprimindo sua marca, <em>tornando sua história palpável.</em>
+          A impressão <em>que sua marca precisa.</em>
         </motion.p>
         <Logo className="logo-fim" aoVer />
       </footer>
