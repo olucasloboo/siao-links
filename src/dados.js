@@ -1,5 +1,5 @@
 // Tudo o que muda com o tempo fica aqui: textos, links e horário.
-export const SITE = 'https://www.graficasiao.com';
+export const SITE = 'https://olucasloboo.github.io/grafica-siao-v3/';
 export const WHATSAPP = 'https://wa.me/5575981963281?text=' + encodeURIComponent('Olá! Quero fazer um orçamento.');
 
 export const LINKS = [

@@ -9,7 +9,7 @@ const sobe = (espera) => ({ initial: { opacity: 0, y: 28 }, animate: { opacity: 
 const fora = (url) => (url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 
 function Titulo() {
-  const linhas = ['Imprimindo sua marca,', <em key="a">tornando sua</em>, <em key="b">história palpável.</em>];
+  const linhas = [['É sempre bom'], ['ter você ', <em key="a">aqui.</em>]];
   return (
     <h1>
       {linhas.map((l, i) => (
@@ -113,6 +113,9 @@ export default function App() {
       </div>
 
       <footer className="fecho">
+        <motion.p className="slogan" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 1, ease: saida }}>
+          Imprimindo sua marca, <em>tornando sua história palpável.</em>
+        </motion.p>
         <Logo className="logo-fim" aoVer />
         <p className="endereco">Rua Visconde do Rio Branco, 906, Queimadinha<br />Feira de Santana, Bahia</p>
       </footer>
