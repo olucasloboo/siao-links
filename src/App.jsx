@@ -147,7 +147,6 @@ export default function App() {
           Imprimindo sua marca, <em>tornando sua história palpável.</em>
         </motion.p>
         <Logo className="logo-fim" aoVer />
-        <p className="endereco">Rua Visconde do Rio Branco, 906, Queimadinha<br />Feira de Santana, Bahia</p>
       </footer>
     </MotionConfig>
   );

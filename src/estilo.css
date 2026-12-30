@@ -138,7 +138,6 @@ h1 em{color:var(--vermelho)}
 .slogan{font-weight:500;font-size:clamp(27px,7.4vw,46px);line-height:1.12;letter-spacing:-.025em;max-width:16em;text-wrap:balance}
 .slogan em{display:block;font-weight:400;font-size:1.06em}
 .logo-fim{width:170px;overflow:visible}
-.endereco{font-size:14.5px;color:#C9CED5}
 
 @media (min-width:620px) and (max-width:979px){
   .folha{max-width:640px}
