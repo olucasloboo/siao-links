@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Abertura from './Abertura.jsx';
-import { MotionConfig, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import { Logo, LogoFixa, Selo } from './Marca.jsx';
 import Icone, { Seta } from './Icones.jsx';
 import { HORARIO, LINKS, SERVICOS, SITE, WHATSAPP } from './dados.js';
@@ -81,6 +81,31 @@ function Botao({ link, i }) {
   );
 }
 
+// No celular, avisa que há mais opções abaixo. Some quando a pessoa começa a rolar.
+function MaisAbaixo() {
+  const [mostra, setMostra] = useState(false);
+  useEffect(() => {
+    const ver = () => setMostra(scrollY < 40 && document.documentElement.scrollHeight - innerHeight > 120);
+    const t = setTimeout(ver, 1500);
+    addEventListener('scroll', ver, { passive: true });
+    addEventListener('resize', ver);
+    return () => { clearTimeout(t); removeEventListener('scroll', ver); removeEventListener('resize', ver); };
+  }, []);
+  const descer = () => {
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: document.querySelector('.links ul').getBoundingClientRect().top + scrollY - 24, behavior: calmo ? 'auto' : 'smooth' });
+  };
+  return (
+    <AnimatePresence>
+      {mostra && (
+        <motion.div className="mais" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} transition={{ duration: 0.4, ease: saida }}>
+          <button type="button" onClick={descer}>Mais opções <i><Seta /></i></button>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   const [abrindo, setAbrindo] = useState(true);
   const [vez, setVez] = useState(0); // recomeça as animações quando a cortina sobe
@@ -110,6 +135,8 @@ export default function App() {
           <ul>{LINKS.map((l, i) => <Botao key={l.nome} link={l} i={i} />)}</ul>
         </nav>
       </main>
+
+      {vez > 0 && <MaisAbaixo />}
 
       <div className="fita" aria-hidden="true">
         <div className="fita-trilho">{[...SERVICOS, ...SERVICOS].map((s, i) => <span key={i}>{s}</span>)}</div>

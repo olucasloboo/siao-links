@@ -118,6 +118,14 @@ h1 em{color:var(--vermelho)}
 .p-cartao{--r:-4deg;--at:-3.5s;width:98px;height:58px;right:20px;bottom:16px}
 .p-cartao .flutua{background:var(--azul);border-radius:7px;padding:10px 11px;font:400 15px/1 var(--serif);justify-content:flex-end;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
 
+/* aviso de que há mais opções abaixo (celular e tablet) */
+.mais{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:0 20px calc(16px + env(safe-area-inset-bottom));pointer-events:none}
+.mais button{pointer-events:auto;display:flex;align-items:center;gap:10px;min-height:46px;padding:7px 8px 7px 20px;border:0;border-radius:999px;background:var(--vermelho);color:#fff;font:600 15.5px var(--sans);box-shadow:0 10px 22px -10px rgba(35,42,51,.6);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mais i{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--vermelho);display:grid;place-items:center;overflow:hidden}
+.mais svg{width:17px;rotate:90deg;animation:desce 1.6s var(--saida) infinite}
+@keyframes desce{0%{transform:translateX(-170%)}45%,60%{transform:none}100%{transform:translateX(170%)}}
+@media (min-width:980px){.mais{display:none}}
+
 /* fita de serviços */
 .fita{position:relative;z-index:1;background:var(--vermelho);color:#fff;padding:14px 0;overflow:hidden;transform:rotate(-1.6deg);margin:0 -20px -26px}
 .fita-trilho{display:flex;width:max-content;animation:corre 36s linear infinite}
